@@ -238,6 +238,13 @@ jobs:
             gh issue create --assignee "${GITHUB_REPOSITORY_OWNER}" --title "${title}" --body-file /tmp/spotconnect-base-notification.md
           fi
 
+      # Preempt GitHub's scheduled-workflow inactivity timeout without dummy commits.
+      - name: Keep scheduled workflow alive
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/upstream-update.yml/enable"
+
       - name: Create issue when update automation fails
         if: failure()
         env:
