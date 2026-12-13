@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.1-1
+
+- Update SpotConnect from 0.20.11 to 0.21.1.
+
 ## 0.20.11-2
 
 - Update the Home Assistant base image from 3.23 to 3.24.
