@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.2-1
+
+- Update SpotConnect from 0.21.1 to 0.21.2.
+
 ## 0.21.1-1
 
 - Update SpotConnect from 0.20.11 to 0.21.1.
